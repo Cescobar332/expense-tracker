@@ -5,7 +5,7 @@ Monorepo pnpm de finanzas personales.
 - `apps/web`: Next.js 15 + React 19 + Tailwind 4 + React Query + Zustand. Se despliega en **Vercel**.
 - `apps/api`: NestJS 11 + Prisma 5 + Jest. Se despliega en **Render**.
 - Base de datos: Postgres en **Supabase** (producción) y Postgres en Docker (`docker-compose.yml`) en local.
-- Correos: `apps/api/src/shared/services/email.service.ts`. El proveedor se elige con `EMAIL_PROVIDER` (`resend` | `brevo` | `smtp`). En producción se usa Resend, porque Render bloquea SMTP. En local se usa SMTP (Gmail).
+- Correos: `apps/api/src/shared/services/email.service.ts`. El proveedor se elige con `EMAIL_PROVIDER` (`resend` | `brevo` | `smtp`). En producción se usa Brevo (API), porque SMTP no funcionó en Render. En local se usa SMTP (Gmail).
 
 Comandos: `pnpm dev`, `pnpm lint`, `pnpm db:migrate`, `pnpm db:studio`. Tests: solo existen e2e en `apps/api/test` (`pnpm --filter api test:e2e`, corren contra la base de datos local). `pnpm test` falla porque no hay tests unitarios.
 
@@ -15,6 +15,14 @@ Comandos: `pnpm dev`, `pnpm lint`, `pnpm db:migrate`, `pnpm db:studio`. Tests: s
 2. Copiar `apps/api/.env.example` a `apps/api/.env`, generar los JWT con `openssl rand -hex 32` y llenar `SMTP_USER`, `SMTP_PASS` y `SMTP_FROM` (contraseña de aplicación de Gmail).
 3. Crear `apps/web/.env.local` con `NEXT_PUBLIC_API_URL=http://localhost:3001/api`.
 4. `pnpm install`, `pnpm --filter api prisma:deploy` y `pnpm dev`.
+
+## Despliegue de la API (Render)
+
+- Root Directory: vacío (raíz del repo, donde está `pnpm-lock.yaml`).
+- Build: `npx --yes pnpm@10.34.9 install --frozen-lockfile --prod=false --filter api && npx --yes pnpm@10.34.9 --filter api run prisma:generate && npx --yes pnpm@10.34.9 --filter api run build`
+- Start: `cd apps/api && npx prisma migrate deploy && npm run start:prod`. Las migraciones se aplican a Supabase en cada arranque: borrar o renombrar columnas se hace en dos entregas.
+- pnpm se fija en `package.json` (`packageManager`) y en el Build de Render: se cambian juntos. Node se fija en `.node-version`.
+- Supabase (plan gratuito) no hace respaldos: antes de publicar una migración, el usuario saca uno con `pg_dump`.
 
 ## Reglas obligatorias
 
