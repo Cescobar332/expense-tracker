@@ -20,7 +20,7 @@ function getCurrencySymbol(currency: string): string {
   }
 }
 
-function formatDisplay(raw: string, currency: string): string {
+function formatDisplay(raw: string): string {
   const num = Number.parseFloat(raw);
   if (Number.isNaN(num)) return '';
   return new Intl.NumberFormat('es-ES', {
@@ -62,7 +62,7 @@ export function CurrencyInput({
     setIsFocused(false);
   }, []);
 
-  const displayValue = isFocused ? value : formatDisplay(value, currency);
+  const displayValue = isFocused ? value : formatDisplay(value);
 
   return (
     <div className="w-full">

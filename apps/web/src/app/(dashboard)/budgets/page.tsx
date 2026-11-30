@@ -99,7 +99,8 @@ export default function BudgetsPage() {
       alertAt: Number.parseInt(form.alertAt),
     };
     if (editingBudget) {
-      const { categoryId: _categoryId, ...updateData } = payload;
+      const { amount, period, startDate, endDate, alertAt } = payload;
+      const updateData = { amount, period, startDate, endDate, alertAt };
       updateMutation.mutate({ id: editingBudget.id, data: updateData });
     } else {
       createMutation.mutate(payload);
