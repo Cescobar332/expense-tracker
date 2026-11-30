@@ -73,7 +73,7 @@ export default function TransactionsPage() {
     queryKey: ['savings'],
     queryFn: () => savingsApi.getAll(),
   });
-  const activeSavingsGoals = savingsGoals.filter((g: any) => !g.isCompleted);
+  const activeSavingsGoals = savingsGoals.filter((g) => !g.isCompleted);
 
   const { startDate: monthStart, endDate: monthEnd } = getMonthRange(new Date());
   const { data: currentMonthReport } = useQuery({
@@ -524,7 +524,7 @@ export default function TransactionsPage() {
           </div>
           <Select
             label={t['transactions.savingsGoal']}
-            options={activeSavingsGoals.map((g: any) => ({ value: g.id, label: g.name }))}
+            options={activeSavingsGoals.map((g) => ({ value: g.id, label: g.name }))}
             value={selectedGoalId}
             onChange={(e) => setSelectedGoalId(e.target.value)}
             placeholder={t['transactions.selectGoal']}

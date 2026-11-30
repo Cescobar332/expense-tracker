@@ -4,31 +4,20 @@ import { ConfigService } from '@nestjs/config';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
 import { AppModule } from './app.module';
+import { buildCorsOptions } from './config/cors.config';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const configService = app.get(ConfigService);
   const logger = new Logger('Bootstrap');
 
-  const frontendUrl = configService.get<string>('app.frontendUrl', 'http://localhost:3000');
-  const allowedOrigins = [
-    frontendUrl,
+  const frontendUrl = configService.get<string>(
+    'app.frontendUrl',
     'http://localhost:3000',
-    'https://finance-app-gray-eta.vercel.app',
-  ].filter(Boolean);
-
-  app.enableCors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.some(allowed => origin.startsWith(allowed.replace(/\/$/, '')))) {
-        callback(null, true);
-      } else {
-        callback(null, true); // Allow all in case of issues - can restrict later
-      }
-    },
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
-  });
+  );
+  app.enableCors(
+    buildCorsOptions(frontendUrl, process.env.NODE_ENV === 'production'),
+  );
 
   app.use(
     helmet({
