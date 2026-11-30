@@ -62,7 +62,13 @@ export class GenerateReportUseCase {
 
     const categoryMap = new Map<
       string,
-      { name: string; color: string; type: string; total: number; count: number }
+      {
+        name: string;
+        color: string;
+        type: string;
+        total: number;
+        count: number;
+      }
     >();
 
     for (const tx of transactions) {
@@ -108,8 +114,7 @@ export class GenerateReportUseCase {
       const typeTotal = c.type === 'INCOME' ? totalIncome : totalExpenses;
       return {
         ...c,
-        percentage:
-          typeTotal > 0 ? Math.round((c.total / typeTotal) * 100) : 0,
+        percentage: typeTotal > 0 ? Math.round((c.total / typeTotal) * 100) : 0,
       };
     });
 

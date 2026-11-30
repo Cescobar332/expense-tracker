@@ -10,7 +10,10 @@ async function bootstrap() {
   const configService = app.get(ConfigService);
   const logger = new Logger('Bootstrap');
 
-  const frontendUrl = configService.get<string>('app.frontendUrl', 'http://localhost:3000');
+  const frontendUrl = configService.get<string>(
+    'app.frontendUrl',
+    'http://localhost:3000',
+  );
   const allowedOrigins = [
     frontendUrl,
     'http://localhost:3000',
@@ -18,8 +21,16 @@ async function bootstrap() {
   ].filter(Boolean);
 
   app.enableCors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.some(allowed => origin.startsWith(allowed.replace(/\/$/, '')))) {
+    origin: (
+      origin: string | undefined,
+      callback: (err: Error | null, allow?: boolean) => void,
+    ) => {
+      if (
+        !origin ||
+        allowedOrigins.some((allowed) =>
+          origin.startsWith(allowed.replace(/\/$/, '')),
+        )
+      ) {
         callback(null, true);
       } else {
         callback(null, true); // Allow all in case of issues - can restrict later

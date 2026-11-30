@@ -89,7 +89,11 @@ export class SavingsController {
     @Param('id') id: string,
     @Body() dto: AddSavingsAmountDto,
   ) {
-    return this.addSavingsAmountUseCase.execute(req.user.userId, id, dto.amount);
+    return this.addSavingsAmountUseCase.execute(
+      req.user.userId,
+      id,
+      dto.amount,
+    );
   }
 
   @Delete(':id')
