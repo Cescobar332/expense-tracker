@@ -2,6 +2,7 @@
   "name": "finance-app",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@10.34.9",
   "description": "Sistema de control de finanzas personales",
   "scripts": {
     "dev": "concurrently \"pnpm --filter web dev\" \"pnpm --filter api dev\"",
